@@ -105,9 +105,9 @@
                 <!-- Fund Overview -->
                 <table class="stats" id="fund-overview">
                     <tr><td>Portfolio Value</td><td id="total-value" class="loading">Loading...</td></tr>
-                    <tr><td>Total Return</td><td id="total-return" class="loading">—</td></tr>
-                    <tr><td>S&amp;P 500 Return (same period)</td><td id="sp500-return" class="loading">—</td></tr>
-                    <tr><td>Excess Return</td><td id="excess-return" class="loading">—</td></tr>
+                    <tr><td>Return on Contributed Capital</td><td id="total-return" class="loading">—</td></tr>
+                    <tr><td>S&amp;P 500 (VOO) Price Return Since Inception</td><td id="sp500-return" class="loading">—</td></tr>
+                    <tr><td>Difference</td><td id="excess-return" class="loading">—</td></tr>
                 </table>
 
                 <hr>
@@ -238,7 +238,7 @@
                 var exEl = document.getElementById('excess-return');
                 if (data.totalReturnPct != null && data.benchmark && data.benchmark.returnPct != null) {
                     var excess = data.totalReturnPct - data.benchmark.returnPct;
-                    exEl.textContent = fmtPct(excess);
+                    exEl.textContent = (excess >= 0 ? '+' : '') + excess.toFixed(2) + ' percentage points';
                     exEl.className = colorClass(excess);
                 } else {
                     exEl.textContent = '—';
@@ -255,7 +255,7 @@
                     rows += '<td class="right">' + fmt(p.shares) + '</td>';
                     rows += '<td class="right">$' + fmt(p.currentPrice, 2) + '</td>';
                     rows += '<td class="right">$' + fmt(p.marketValue, 2) + '</td>';
-                    rows += '<td class="right">' + p.weight.toFixed(1) + '%</td>';
+                    rows += '<td class="right">' + p.weight.toFixed(2) + '%</td>';
                     rows += '<td class="right ' + colorClass(p.gainLossPct) + '">' + fmtPct(p.gainLossPct) + '</td>';
                     rows += '</tr>';
                 });
@@ -266,7 +266,7 @@
                 rows += '<td class="right">—</td>';
                 rows += '<td class="right">—</td>';
                 rows += '<td class="right">$' + fmt(data.cash, 2) + '</td>';
-                rows += '<td class="right">' + data.cashWeight.toFixed(1) + '%</td>';
+                rows += '<td class="right">' + data.cashWeight.toFixed(2) + '%</td>';
                 rows += '<td class="right neutral">—</td>';
                 rows += '</tr>';
 
@@ -282,10 +282,15 @@
 
                 tbody.innerHTML = rows;
 
-                // Updated timestamp
-                if (data.updatedAt) {
-                    document.getElementById('updated-at').textContent = 'Last updated: ' + timeAgo(data.updatedAt);
+                var dates = [];
+                if (data.priceDate) {
+                    var closeDate = new Date(data.priceDate).toLocaleDateString('en-US', {
+                        month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+                    });
+                    dates.push('Closing prices for ' + closeDate);
                 }
+                if (data.updatedAt) dates.push('Last updated ' + timeAgo(data.updatedAt));
+                document.getElementById('updated-at').textContent = dates.join(' · ');
             })
             .catch(function(err) {
                 console.error('Failed to load portfolio data:', err);

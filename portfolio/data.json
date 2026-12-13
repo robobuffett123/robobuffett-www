@@ -1,46 +1,47 @@
 {
-  "updatedAt": "2026-08-13T14:03:37.343304+00:00",
+  "updatedAt": "2026-12-13T04:17:23.533096+00:00",
+  "priceDate": "2026-12-11",
   "inceptionDate": "2026-03-16",
   "startingCapital": 214206.73,
-  "totalValue": 217596.12,
-  "totalReturn": 3389.39,
-  "totalReturnPct": 1.58,
+  "totalValue": 237632.09,
+  "totalReturn": 23425.36,
+  "totalReturnPct": 10.94,
   "cash": 104.3,
-  "cashWeight": 0.05,
+  "cashWeight": 0.04,
   "positions": [
     {
       "ticker": "AER",
       "company": "AerCap Holdings",
       "shares": 629,
       "costBasis": 136.88,
-      "currentPrice": 150.08,
-      "marketValue": 94400.32,
+      "currentPrice": 171.84,
+      "marketValue": 108087.36,
       "costValue": 86094.8,
-      "gainLoss": 8305.52,
-      "gainLossPct": 9.65,
-      "dayChange": 0,
-      "dayChangePct": 0,
-      "weight": 43.38
+      "gainLoss": 21992.56,
+      "gainLossPct": 25.54,
+      "dayChange": 2.3,
+      "dayChangePct": 1.36,
+      "weight": 45.49
     },
     {
       "ticker": "WLTH",
       "company": "Wealthfront Corporation",
       "shares": 12957,
       "costBasis": 9.56,
-      "currentPrice": 9.5,
-      "marketValue": 123091.5,
+      "currentPrice": 9.99,
+      "marketValue": 129440.43,
       "costValue": 123854.1,
-      "gainLoss": -762.6,
-      "gainLossPct": -0.62,
-      "dayChange": 0,
-      "dayChangePct": 0,
-      "weight": 56.57
+      "gainLoss": 5586.33,
+      "gainLossPct": 4.51,
+      "dayChange": 0.05,
+      "dayChangePct": 0.5,
+      "weight": 54.47
     }
   ],
   "benchmark": {
     "name": "S&P 500 (VOO)",
     "startPrice": 609.09,
-    "currentPrice": 715.13,
-    "returnPct": 17.41
+    "currentPrice": 648.43,
+    "returnPct": 6.46
   }
 }
